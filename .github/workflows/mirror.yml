@@ -1,0 +1,24 @@
+name: Mirror to FernandoJM02
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    # Only run in the main repo, never in the mirror copy
+    if: github.repository == 'FernandoJM01/KiukikwonVC-web'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push main to FernandoJM02/KiukikwonVC-web
+        env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN || secrets.MIRRO_TOKEN }}
+        run: |
+          git push --force \
+            "https://x-access-token:${TOKEN}@github.com/FernandoJM02/KiukikwonVC-web.git" \
+            HEAD:main
