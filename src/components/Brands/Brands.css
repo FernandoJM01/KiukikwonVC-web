@@ -1,0 +1,101 @@
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.brands-logos:hover .logos-slide {
+    animation-play-state: paused;
+}
+
+.brands-logos {
+    overflow: hidden;
+    padding: 55px 0;
+    background: rgba(255, 255, 255, 0.205);
+    white-space: nowrap;
+    position: relative;
+}
+
+.brands-logos:after,
+.brands-logos:before {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    content: "";
+    z-index: 2;
+}
+
+.brands-logos:after {
+    right: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.100));
+    /* background: linear-gradient(to right,rgba(255,255,255,0), white); */
+}
+
+.logos:before {
+    left: 0;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.100));
+    /* background: linear-gradient(to left,rgba(255,255,255,0), white); */
+}
+
+.logos-slide {
+    display: inline-block;
+    animation: 35s slide infinite linear;
+}
+
+.logos-slide img {
+    height: 65px;
+    margin: 0 40px;
+}
+
+.logos-slide img:hover {
+    filter: none;
+}
+
+@media screen and (max-width: 900px) {
+    .logos-slide img {
+        height: 62px;
+        margin: 0 20px;
+    }
+
+    .brands-logos {
+        overflow: hidden;
+        padding: 51px 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .logos-slide img {
+        height: 57px;
+        margin: 0 20px;
+    }
+
+    .brands-logos {
+        overflow: hidden;
+        padding: 49px 0;
+    }
+
+    .logos-slide {
+        animation: 30s slide infinite linear;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .logos-slide img {
+        height: 45px;
+        margin: 0 20px;
+    }
+
+    .brands-logos {
+        overflow: hidden;
+        padding: 45px 0;
+    }
+
+    .logos-slide {
+        animation: 20s slide infinite linear;
+    }
+}

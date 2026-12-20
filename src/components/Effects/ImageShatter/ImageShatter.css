@@ -1,0 +1,53 @@
+#container-ImageShatter {
+    position: absolute;
+    /* width: 768px;
+    height: 485px; */
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    overflow: hidden;
+    /* height: 100%; */
+    /* width: 100%; */
+    /* aspect-ratio: 16 / 9; */
+}
+
+#container-ImageShatter img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* object-fit: cover; */
+    cursor: pointer;
+}
+
+.shatter-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+    padding: 6px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.shatter-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.shatter-dots .dot.active {
+    width: 10px;
+    height: 10px;
+    background: #fff;
+}

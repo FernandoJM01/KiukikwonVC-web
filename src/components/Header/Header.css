@@ -1,0 +1,127 @@
+/* =====================
+   HEADER LAYOUT
+===================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    width: 7rem;
+    height: 7rem;
+}
+
+/* =====================
+   MENU TOGGLE (MOBILE)
+===================== */
+
+.menu-toggle {
+    position: fixed;
+    top: 1.8rem;
+    right: 2rem;
+
+    background: var(--appColor);
+    background: linear-gradient(rgba(0, 28, 54, 0.65),
+            rgba(3, 4, 43, 0.65));
+    padding: 0.6rem;
+
+    z-index: 1001;
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4),
+        inset 0 0 10px rgba(255, 255, 255, 0.1);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.menu-toggle:active {
+    transform: scale(0.95);
+}
+
+.menu-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    /* Convert black PNG → white */
+    filter: brightness(0) invert(1);
+}
+
+/* Hide toggle on desktop */
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* =====================
+   DESKTOP MENU
+===================== */
+
+.header-menu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    color: white;
+}
+
+.header-menu li:hover {
+    color: var(--orange);
+    cursor: pointer;
+}
+
+/* =====================
+   MOBILE MENU PANEL
+===================== */
+
+@media screen and (max-width: 768px) {
+    .header-menu {
+        position: fixed;
+        top: 3.8rem;
+        right: 1.5rem;
+
+        flex-direction: column;
+        background-color: var(--appColor);
+        padding: 2rem;
+        border-radius: 14px;
+        background: linear-gradient(rgba(0, 28, 54, 0.65),
+                rgba(3, 4, 43, 0.65));
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5),
+            inset 0 0 15px rgba(255, 255, 255, 0.08);
+
+        z-index: 1000;
+
+        /* Animation */
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: all 0.25s ease;
+    }
+
+    .header-menu.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+/* =====================
+   BACKDROP
+===================== */
+
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+}

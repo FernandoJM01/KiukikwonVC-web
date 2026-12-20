@@ -1,0 +1,20 @@
+.led-container {
+  position: relative;
+  width: 100px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.led-light {
+  width: 8px;
+  height: 180px;
+  background: linear-gradient(to bottom, #ff4d4d, #ff0000, #ff4d4d);
+  border-radius: 4px;
+  box-shadow:
+    0 0 20px #ff0000,
+    0 0 40px #ff0000,
+    0 0 60px rgba(255, 0, 0, 0.5),
+    10px 0 40px rgba(255, 0, 0, 0.3); /* horizontal glow */
+}
