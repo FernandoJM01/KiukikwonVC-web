@@ -418,3 +418,24 @@
         font-size: 0.7rem;
     }
 }
+/* --- DESKTOP / TABLET: navbar pinned to the top of the hero ---
+   On taller viewports (e.g. 1366x768, 1920x1080) the left column was
+   vertically centered, which pushed the navbar down and left a large
+   empty band above it. Keep the navbar at the top, let the image sit
+   just below it, and size the hero to its content instead of 100vh. */
+@media screen and (min-width: 769px) {
+    .hero {
+        min-height: auto;
+        padding-bottom: 5rem;
+    }
+
+    .left-h {
+        align-self: stretch;
+        justify-content: flex-start;
+    }
+
+    .right-h {
+        align-self: flex-start;
+        margin-top: 6rem;
+    }
+}
